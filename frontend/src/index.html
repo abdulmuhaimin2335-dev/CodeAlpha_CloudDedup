@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f2f2f2">
+  <meta name="description" content="Find duplicate customer records, compare close matches and maintain a verified dataset with CloudDedup.">
+  <meta http-equiv="Content-Security-Policy" content="__POLICY__">
+  <title>CloudDedup — Customer data deduplication</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="preload" href="./fonts/clash-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/satoshi-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./dashboard.css">
+  <script defer src="./oidc.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <a class="brand" href="#overview" aria-label="CloudDedup home"><img src="./mark.svg" alt="" width="36" height="36">CloudDedup</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#process">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="tools">
+      <a class="pill outline" id="entry" href="#login">Sign in <span class="arrow"></span></a>
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="workspace" hidden></div>
+    <section id="overview" class="hero">
+      <div class="intro">
+        <h1 class="echo" tabindex="-1">CloudDedup</h1>
+        <p>Detect duplicates, review close matches, and keep your customer data clean.</p>
+        <a class="pill solid" href="#login">Get started <span class="arrow"></span></a>
+      </div>
+      <div class="ribbon" aria-hidden="true"></div>
+      <div class="baseline">
+        <a href="#process" class="scroll"><span class="down"></span>Scroll to explore</a>
+        <span class="aws">Powered by <svg aria-label="AWS" role="img" viewBox="0 0 44 30"><text x="2" y="17">aws</text><path d="M2 21Q19 33 39 22M35 21q3-1 6 0 0 3-3 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+      </div>
+    </section>
+    <section id="login" class="hero" hidden>
+      <div class="intro">
+        <h1 class="echo" tabindex="-1">Sign in</h1>
+        <p id="explain">Use your authorized account to access the CloudDedup workspace.</p>
+        <button class="pill solid" id="continue">Continue with Cognito <span class="arrow"></span></button>
+        <div id="feedback" role="status"></div>
+      </div>
+      <div class="ribbon" aria-hidden="true"></div>
+      <div class="baseline">
+        <a href="#overview" class="scroll"><span class="down back"></span>Back to home</a>
+        <span class="secure">Amazon Cognito</span>
+      </div>
+    </section>
+    <noscript>Enable JavaScript for CloudDedup sign-in.</noscript>
+    <div id="info">
+      <section id="process" class="block">
+        <div class="label">How it works</div>
+        <h2>One customer.<br>One <em>record.</em></h2>
+        <div class="steps">
+          <article>
+            <div class="art" aria-hidden="true"></div>
+            <h3>Check incoming data</h3>
+            <p>Submit a name and email, or upload up to 50 rows at once. CloudDedup checks each entry against verified records.</p>
+          </article>
+          <article>
+            <div class="art" aria-hidden="true"></div>
+            <h3>Catch duplicates</h3>
+            <p>An exact match on both fields blocks the new entry. A shared email or a similar name sends it to review.</p>
+          </article>
+          <article>
+            <div class="art" aria-hidden="true"></div>
+            <h3>Decide what stays</h3>
+            <p>Compare the incoming and existing records side by side. Approve a distinct customer or reject a duplicate.</p>
+          </article>
+        </div>
+      </section>
+      <section id="faq" class="block">
+        <h2>FAQ</h2>
+        <div>
+          <details>
+            <summary>What counts as an exact match?</summary>
+            <p>CloudDedup ignores capitalization and extra spaces before comparing the name and email together. For example, “Asha Rao” and “ASHA RAO” match exactly when the email addresses also match.</p>
+          </details>
+          <details>
+            <summary>Why does a record go to review?</summary>
+            <p>A matching email or at least 85% name similarity triggers review. The percentage measures how alike the names are. Two different people can still share a name or an email.</p>
+          </details>
+          <details>
+            <summary>What happens to rejected entries?</summary>
+            <p>Rejected entries stay in the review history in DynamoDB. They are excluded from verified customer records and future name comparisons.</p>
+          </details>
+          <details>
+            <summary>Who can access customer records?</summary>
+            <p>Access is limited to authorized accounts in the CloudDedup Amazon Cognito user pool. These accounts share one dataset. Use synthetic records for demonstrations.</p>
+          </details>
+        </div>
+      </section>
+      <footer>
+        <a href="#overview" class="brand"><img src="./mark.svg" width="36" height="36" alt="">CloudDedup</a>
+        <a href="#process">How it works</a><a href="#faq">FAQ</a>
+        <a class="pill outline" href="#login">Sign in <span class="arrow"></span></a>
+        <div>© 2026 CloudDedup <a href="#overview">Back to top ↑</a></div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

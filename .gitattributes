@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Preserve the raw Lambda source and the byte-sensitive static build inputs.
+backend/lambda_function.py -text
+frontend/src/** -text

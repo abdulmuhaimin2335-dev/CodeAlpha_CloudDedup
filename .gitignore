@@ -1,0 +1,55 @@
+# Secrets, local settings and signing material
+.env
+.env.*
+!.env.example
+.aws/
+.npmrc
+credentials
+credentials.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+*.tfstate*
+*.tfvars
+*.local.*
+
+# Local dependencies and build output
+node_modules/
+dist/
+release/
+frontend/src/fonts/*.woff2
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.aws-sam/
+.pytest_cache/
+.coverage
+coverage/
+
+# Local proof, exports and raw cloud downloads
+PROJECT_CONTEXT.md
+PRODUCTION_SECURITY_CHECKLIST.md
+/frontend/VERIFICATION.md
+.qa/*.png
+.qa/results*.json
+*.zip
+*.csv
+*.har
+*.log
+*.webm
+OAS30_*.json
+production-compare-*
+playwright-report/
+test-results/
+storageState*.json
+.auth/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
